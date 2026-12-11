@@ -1,0 +1,22 @@
+# subscription_id = "00000000-0000-0000-0000-000000000000"   # default: ARM_SUBSCRIPTION_ID / az CLI
+
+# Public IP where terraform apply runs (behind Zscaler: the Zscaler egress IP),
+# allowed to reach the Kudu deployment endpoint. Find it with: curl -s https://ipinfo.io/ip
+deployer_ip_cidrs = ["203.0.113.10/32"]
+
+# --- Option 1 (default): create the integration subnet in an existing VNet ---
+create_subnet  = true
+vnet_id        = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/vnet-spoke"
+subnet_cidr    = "10.10.5.0/27"
+route_table_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-network/providers/Microsoft.Network/routeTables/rt-to-firewall"
+
+# --- Option 2: use an existing subnet delegated to Microsoft.App/environments ---
+# create_subnet      = false
+# existing_subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/vnet-spoke/subnets/snet-func"
+
+# Role assignments for the function's identity. null (default): create them if the
+# identity running Terraform holds Owner / User Access Administrator / RBAC Administrator
+# at subscription scope, else check they exist and fail with the az commands to run.
+# create_role_assignments = false
+
+# timer_schedule = "0 */5 * * * *"
